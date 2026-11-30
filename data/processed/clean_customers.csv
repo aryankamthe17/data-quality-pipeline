@@ -1,0 +1,1 @@
+event_id,pipeline_run_id,event_timestamp_ist,event_type,customerID,source_row_number,record_status,validation_rule,column_name,observed_value,message,action_taken,dataset_name
