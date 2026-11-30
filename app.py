@@ -17,8 +17,19 @@ st.set_page_config(
     layout="wide"
 )
 
-PROJECT_DIR = "/content/data_quality_project"
-DB_FILE = os.path.join(PROJECT_DIR, "pipeline_metadata.db")
+from pathlib import Path
+import sqlite3
+
+# Get the current application directory
+PROJECT_DIR = Path(__file__).resolve().parent
+
+# Create required folders
+for folder in ["data", "data/raw", "data/processed",
+               "data/rejected", "logs", "reports"]:
+    (PROJECT_DIR / folder).mkdir(parents=True, exist_ok=True)
+
+# SQLite database location
+DB_FILE = str(PROJECT_DIR / "pipeline_metadata.db")
 
 # -----------------------------
 # VALIDATION RULES
